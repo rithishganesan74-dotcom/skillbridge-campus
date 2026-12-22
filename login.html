@@ -1,12 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Login - SkillBridge Campus</title>
+<title>Login - SkillBridge Campus</title>
 <style>body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222;margin:0;padding:20px}
 main{max-width:360px;margin:30px auto;background:#fff;padding:24px;border-radius:14px}
 h1{color:#1e2a5a;font-size:22px}label{display:block;margin:12px 0;font-size:14px}
 input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:4px;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#14a38b;color:#fff;border:0}.note{font-size:13px;color:#a33}a{color:#6c4bd8}</style></head>
-<body><main><h1>Student Login</h1>
-<p class="note">Demo only. Do not enter a real password.</p>
-<form onsubmit="event.preventDefault();document.getElementById('msg').textContent='Demo: nothing was saved or checked.';this.reset()"><label>Email<input type="email" required></label><label>Password (dummy)<input type="password" required></label><button>Login</button></form>
-<p id="msg" role="status"></p><p><a href="index.html">&larr; Home</a></p></main></body></html>
+button{background:#14a38b;color:#fff;border:0}a{color:#6c4bd8}[hidden]{display:none}</style></head>
+<body><main><h1>Login</h1>
+<form id="f"><label>Email<input id="email" type="email" autocomplete="email" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label><button id="b">Login</button></form>
+<p id="msg" role="status"></p><button id="out" hidden>Logout</button><p><a href="index.html">&larr; Home</a> | <a href="register.html">Register</a></p></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const auth = getAuth(initializeApp({
+  apiKey: "AIzaSyBB1iGR6KCnMBAUX7SmIy5E8ahqzToCvyY",
+  authDomain: "skillbridge-11ad9.firebaseapp.com",
+  projectId: "skillbridge-11ad9",
+  storageBucket: "skillbridge-11ad9.firebasestorage.app",
+  messagingSenderId: "992453371864",
+  appId: "1:992453371864:web:5bd5367fbdbae9f6aef4ad"
+}));
+const $ = id => document.getElementById(id);
+onAuthStateChanged(auth, u => {
+  $("f").hidden = !!u; $("out").hidden = !u;
+  $("msg").textContent = u ? "Welcome, " + (u.displayName || u.email) : "";
+});
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("b").disabled = true; $("msg").textContent = "Please wait...";
+  try { await signInWithEmailAndPassword(auth, $("email").value, $("pw").value); $("f").reset(); }
+  catch (err) { $("msg").textContent = "Error: " + err.code; }
+  $("b").disabled = false;
+};
+$("out").onclick = () => signOut(auth);
+</script></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge Campus</title>
+<style>
+:root{--navy:#1e2a5a;--purple:#6c4bd8;--teal:#14a38b;--bg:#f5f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#222;line-height:1.5}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);position:sticky;top:0}
+.logo{font-weight:700;color:var(--navy);font-size:18px}
+nav a.nl{color:var(--navy);text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff;text-align:center;padding:60px 20px}
+.hero h1{font-size:30px;max-width:600px;margin:0 auto 12px}
+.hero p{max-width:520px;margin:0 auto 24px;opacity:.9}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;margin:5px;font-size:14px}
+.b1{background:var(--teal);color:#fff}
+.b2{background:#fff;color:var(--navy)}
+.b3{border:1.5px solid #fff;color:#fff}
+section{padding:40px 20px;max-width:900px;margin:auto}
+h2{color:var(--navy);text-align:center;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card h3{color:var(--purple);margin-bottom:6px;font-size:16px}
+.num{display:inline-block;background:var(--teal);color:#fff;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;margin-bottom:8px;font-weight:700}
+footer{background:var(--navy);color:#fff;text-align:center;padding:24px 20px;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">SkillBridge Campus</span>
+  <a class="nl" href="login.html">Login</a>
+</nav>
+
+<div class="hero">
+  <h1>Learn Together. Teach Together. Grow Together.</h1>
+  <p>SkillBridge Campus helps college students exchange skills with each other. No money needed, just learn and teach.</p>
+  <a class="btn b1" href="register.html">Get Started</a>
+  <a class="btn b2" href="login.html">Student Login</a>
+  <a class="btn b3" href="admin-login.html">Admin Login</a>
+</div>
+
+<section>
+  <h2>How It Works</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Create profile</h3><p>Register with your college email.</p></div>
+    <div class="card"><span class="num">2</span><h3>Add skills</h3><p>List what you can teach and want to learn.</p></div>
+    <div class="card"><span class="num">3</span><h3>Get matched</h3><p>Find students whose skills fit yours.</p></div>
+    <div class="card"><span class="num">4</span><h3>Exchange</h3><p>Send a request, chat and learn together.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Platform Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Smart matching</h3><p>Two-way skill matches with a match percentage.</p></div>
+    <div class="card"><h3>Chat</h3><p>Message your matches inside the platform.</p></div>
+    <div class="card"><h3>ID verification</h3><p>Verified college students only.</p></div>
+    <div class="card"><h3>Safe and private</h3><p>Admin-managed and secure.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Benefits of Skill Exchange</h2>
+  <div class="grid">
+    <div class="card"><h3>Free</h3><p>Learn without paying fees.</p></div>
+    <div class="card"><h3>Teach to learn</h3><p>Teaching makes your own skills stronger.</p></div>
+    <div class="card"><h3>Network</h3><p>Meet students from other departments.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Contact: skillbridge@college.edu</p>
+  <p>&copy; 2026 SkillBridge Campus. All rights reserved.</p>
+</footer>
+</body>
+</html>
